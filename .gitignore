@@ -1,0 +1,14 @@
+# 运行时产物（含会话内容，勿提交）
+bridge.log
+bridge.log.err
+bridge/port.txt
+
+# 生成的模型表（install.mjs 每次运行重新生成）
+bridge/workbuddy-models.json
+
+# 临时/测试文件
+.tmp-*
+*.tmp
+
+# 依赖
+node_modules/
