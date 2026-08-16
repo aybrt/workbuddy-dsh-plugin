@@ -1,7 +1,7 @@
 # workbuddy-dsh-plugin — WorkBuddy 模型接入 DeepSeek Harness
 
 WorkBuddy 即腾讯 **CodeBuddy Code 桌面版**（Electron，`C:\Program Files\WorkBuddy`，
-配置 `C:\Users\aybrt\.workbuddy\`）。它的云端模型（glm-5.2 / kimi-k3-1 / deepseek-v4-flash /
+配置 `%USERPROFILE%\.workbuddy\`）。它的云端模型（glm-5.2 / kimi-k3-1 / deepseek-v4-flash /
 minimax-m3 / hunyuan 系列等 40+ 个）走腾讯网关 `https://copilot.tencent.com` + SSO 鉴权，
 **无法用 API Key 直连**——本插件通过 WorkBuddy 自己的 agent 引擎（`codebuddy` CLI）来调用它们，
 并注册为 DSH 可用模型。不涉及手机、不涉及 API Key。

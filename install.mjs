@@ -18,10 +18,12 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const PLUGIN_DIR = __dirname; // install.mjs 位于插件根目录
 const BRIDGE_DIR = join(PLUGIN_DIR, "bridge");
 
-// 默认安装位置（可用 WORKBUDDY_INSTALL_DIR 覆盖）
+// 默认安装位置（可用 WORKBUDDY_INSTALL_DIR 覆盖；按 %LOCALAPPDATA% 推导，不硬编码用户名）
 const INSTALL_DIR = process.env.WORKBUDDY_INSTALL_DIR ||
-  "C:\\Users\\aybrt\\AppData\\Local\\Programs\\WorkBuddy";
-const DSH_ROOT = process.env.DSH_ROOT || "C:\\Users\\aybrt\\AppData\\Roaming\\npm\\node_modules\\@deepseek-ai\\dsh";
+  join(process.env.LOCALAPPDATA || "C:\\Program Files", "Programs", "WorkBuddy");
+// DSH 安装目录（可用 DSH_ROOT 覆盖；按 %APPDATA%\npm 推导，不硬编码用户名）
+const DSH_ROOT = process.env.DSH_ROOT ||
+  join(process.env.APPDATA || "", "npm", "node_modules", "@deepseek-ai", "dsh");
 const PI_AI_DATA = join(DSH_ROOT, "node_modules", "@earendil-works", "pi-ai", "dist", "providers", "data");
 const PORT = Number(process.env.WORKBUDDY_PORT || 8096);
 const BRIDGE_BASE = `http://127.0.0.1:${PORT}/v1`;
