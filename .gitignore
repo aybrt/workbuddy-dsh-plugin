@@ -15,3 +15,9 @@ bridge/workbuddy-models.json
 
 # 依赖
 node_modules/
+
+# 调试转储
+req-dump.log
+
+# 本地 WorkBuddy 会话状态
+.workbuddy/
